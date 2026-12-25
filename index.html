@@ -18,15 +18,14 @@
 .checkout{width:100%;background:#25D366;color:#fff;border:0;padding:15px;border-radius:14px;font-size:17px;font-weight:800}
 .line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:9999;background:#25D366;color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28)}
-.music-btn{position:fixed;left:18px;bottom:18px;z-index:9999;border:0;background:#3a3226;color:#f3ead9;font-weight:700;padding:13px 20px;border-radius:999px}
+.music-btn{border:2px solid #f3ead9;background:#b3541e;color:#fff;font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35);white-space:nowrap}
 footer{text-align:center;color:#8a8172;padding:30px 20px 90px}</style></head><body>
-<div class="top"><b>🍵 鹤昂茶具</b><span class="sp"></span><a href="en/index.html">EN</a><button class="cartbtn" onclick="openCart()">🛒 购物车 (<span id="count">0</span>)</button></div>
+<div class="top"><b>🍵 鹤昂茶具</b><span class="sp"></span><button class="music-btn" id="musicBtn" type="button">▶ 播放音乐</button><a href="en/index.html">EN</a><button class="cartbtn" onclick="openCart()">🛒 购物车 (<span id="count">0</span>)</button></div>
 <section class="hero"><h1>陶瓷茶具商城</h1><p>实物实拍 · WhatsApp 下单 · 海外可寄</p></section>
 <main class="grid" id="grid"></main>
 <footer>© 鹤昂茶具 · 破损48小时拍照补发或退款</footer>
 <div class="modal" id="modal"><div class="box" id="box"></div></div>
 <a class="wa-float" href="https://wa.me/8613159036161" target="_blank">💬 WhatsApp 客服</a>
-<button class="music-btn" id="musicBtn" type="button">🎵 茶馆背景音</button>
 <script>
 const P=[{"icon": "🫖", "name": "羊脂玉白瓷茶壶", "price": 34.9, "desc": "釉面温润，胎质细腻。海外包邮含税。", "long": "羊脂玉白瓷茶壶，器型、出水、握感都讲实拍。海外包邮含税价 US$34.9。"}, {"icon": "🍵", "name": "宜兴原矿朱泥汉瓦紫砂壶", "price": 49.9, "desc": "原矿朱泥，汉瓦器型。海外包邮含税。", "long": "宜兴原矿朱泥汉瓦紫砂壶，不吹大师，靠出水断水实拍。海外包邮含税价 US$49.9。"}];let cart=JSON.parse(localStorage.getItem('cart-zh-CN')||'{}');
 const L={"cur": "US$", "dec": 1, "detail": "查看详情", "add": "加入购物车", "close": "关闭", "empty": "购物车是空的", "total": "合计", "checkout": "WhatsApp 下单", "continue": "继续逛", "hello": "你好，我想下单："};
@@ -85,7 +84,7 @@ function startMusic(){
     starting=false;
     if(ctx.state==='running'&&!userStopped&&!playing){
       playing=true;pluck();
-      btn.textContent='⏸ 暂停背景音';btn.setAttribute('aria-pressed','true');
+      btn.textContent='⏸ 暂停音乐';btn.setAttribute('aria-pressed','true');
     }
   };
   var pr=ctx.resume();
@@ -94,7 +93,7 @@ function startMusic(){
 function stopMusic(){
   userStopped=true;playing=false;clearTimeout(timer);
   if(ctx)ctx.suspend();
-  btn.textContent='🎵 茶馆背景音';btn.setAttribute('aria-pressed','false');
+  btn.textContent='▶ 播放音乐';btn.setAttribute('aria-pressed','false');
 }
 btn.addEventListener('click',function(e){
   e.stopPropagation();

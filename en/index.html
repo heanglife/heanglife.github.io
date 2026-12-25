@@ -18,15 +18,14 @@
 .checkout{width:100%;background:#25D366;color:#fff;border:0;padding:15px;border-radius:14px;font-size:17px;font-weight:800}
 .line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:9999;background:#25D366;color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28)}
-.music-btn{position:fixed;left:18px;bottom:18px;z-index:9999;border:0;background:#3a3226;color:#f3ead9;font-weight:700;padding:13px 20px;border-radius:999px}
+.music-btn{border:2px solid #f3ead9;background:#b3541e;color:#fff;font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35);white-space:nowrap}
 footer{text-align:center;color:#8a8172;padding:30px 20px 90px}</style></head><body>
-<div class="top"><b>🍵 Heang Teaware</b><span class="sp"></span><a href="../index.html">中文</a><button class="cartbtn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button></div>
+<div class="top"><b>🍵 Heang Teaware</b><span class="sp"></span><button class="music-btn" id="musicBtn" type="button">▶ Play Music</button><a href="../index.html">中文</a><button class="cartbtn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button></div>
 <section class="hero"><h1>Ceramic Teaware Shop</h1><p>Real photos · Order on WhatsApp · Worldwide shipping</p></section>
 <main class="grid" id="grid"></main>
 <footer>© Heang Teaware · Broken on arrival: photo within 48h</footer>
 <div class="modal" id="modal"><div class="box" id="box"></div></div>
 <a class="wa-float" href="https://wa.me/8613159036161" target="_blank">💬 WhatsApp </a>
-<button class="music-btn" id="musicBtn" type="button">🎵 Tea house ambience</button>
 <script>
 const P=[{"icon": "\ud83e\uded6", "name": "Mutton-fat Jade Porcelain Teapot", "price": 34.9, "desc": "Smooth glaze, fine clay. Free tracked shipping, taxes included.", "long": "Dehua mutton-fat jade porcelain teapot. Broken on arrival? Photo within 48 hours for free replacement or refund."}, {"icon": "\ud83c\udf75", "name": "Yixing Zhuni Hanwa Zisha Teapot", "price": 49.9, "desc": "Original-mine zhuni clay. Free tracked shipping, taxes included.", "long": "Yixing zhuni Hanwa teapot. Honest clay and craft, no master claims."}];let cart=JSON.parse(localStorage.getItem('cart-en')||'{}');
 const L={"cur": "US$", "dec": 2, "detail": "Details", "add": "Add to Cart", "close": "Close", "empty": "Your cart is empty", "total": "Total", "checkout": "Order on WhatsApp", "continue": "Continue shopping", "hello": "Hi, I want to order:"};
@@ -85,7 +84,7 @@ function startMusic(){
     starting=false;
     if(ctx.state==='running'&&!userStopped&&!playing){
       playing=true;pluck();
-      btn.textContent='⏸ Pause ambience';btn.setAttribute('aria-pressed','true');
+      btn.textContent='⏸ Pause Music';btn.setAttribute('aria-pressed','true');
     }
   };
   var pr=ctx.resume();
@@ -94,7 +93,7 @@ function startMusic(){
 function stopMusic(){
   userStopped=true;playing=false;clearTimeout(timer);
   if(ctx)ctx.suspend();
-  btn.textContent='🎵 Tea house ambience';btn.setAttribute('aria-pressed','false');
+  btn.textContent='▶ Play Music';btn.setAttribute('aria-pressed','false');
 }
 btn.addEventListener('click',function(e){
   e.stopPropagation();
