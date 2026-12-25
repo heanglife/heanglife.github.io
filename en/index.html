@@ -17,7 +17,7 @@ main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
 h3.sec{margin:30px 0 4px;font-size:16px;color:#7a5c2e;letter-spacing:2px}
 .wa-top{display:inline-block;margin-top:18px;background:#25D366;color:#fff!important;text-decoration:none;font-weight:700;font-size:17px;padding:13px 28px;border-radius:999px;box-shadow:0 4px 14px rgba(37,211,102,.35)}
 footer{text-align:center;color:#8a8172;font-size:13px;padding:26px}
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;padding:13px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28)} .wa-float:active{transform:scale(.97)} @media(max-width:480px){.wa-float{right:14px;bottom:14px;padding:12px 17px;font-size:14px}}</style></head><body>
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;padding:13px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28)} .wa-float:active{transform:scale(.97)} @media(max-width:480px){.wa-float{right:14px;bottom:14px;padding:12px 17px;font-size:14px}}.music-btn{position:fixed;left:18px;bottom:18px;z-index:9999;border:0;cursor:pointer;background:#3a3226;color:#f3ead9;font-weight:700;font-size:15px;padding:13px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28)} .music-btn:active{transform:scale(.97)} @media(max-width:480px){.music-btn{left:14px;bottom:14px;padding:12px 17px;font-size:14px}}</style></head><body>
 <header><a class="lang" href="../index.html">中文</a><h1>Heang's Blog</h1><p>Ceramic teaware · Real photos · Worldwide shipping</p>
 <div><a class="wa-top" href="https://wa.me/8613159036161?text=Hi%2C%20I%20want%20to%20ask%20about%20your%20teaware">💬 Chat / Order on WhatsApp</a></div>
 <nav><a href="#tea">Ceramic Teaware</a><a href="#shop">Shop</a><a href="#about">About</a></nav></header>
@@ -33,4 +33,63 @@ footer{text-align:center;color:#8a8172;font-size:13px;padding:26px}
 <article class="card"><span class="tag">Contact</span><h2>Order or ask on WhatsApp</h2><p>Worldwide shipping. English and Chinese both OK.</p><p><a href="https://wa.me/8613159036161?text=Hi%2C%20I%20want%20to%20ask%20about%20your%20teaware">Chat on WhatsApp →</a></p></article>
 <article class="card" id="about"><span class="tag">About</span>
 <h2>Heang</h2><p>I sell ceramic teaware. Real products, real photos, pitfalls included.</p></article>
-</main><footer>© Heang · Ceramic Teaware</footer><a class="wa-float" href="https://wa.me/8613159036161?text=Hi%2C%20I%20want%20to%20ask%20about%20your%20teaware" target="_blank" rel="noopener" aria-label="WhatsApp">💬 WhatsApp</a></body></html>
+</main><footer>© Heang · Ceramic Teaware</footer><a class="wa-float" href="https://wa.me/8613159036161?text=Hi%2C%20I%20want%20to%20ask%20about%20your%20teaware" target="_blank" rel="noopener" aria-label="WhatsApp">💬 WhatsApp</a><button class="music-btn" id="musicBtn" type="button" aria-pressed="false">🎵 Tea house ambience</button>
+<script>
+(function(){
+var btn=document.getElementById('musicBtn'),ctx=null,master=null,timer=null,playing=false;
+var notes=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
+function pluck(){
+  if(!playing||!ctx)return;
+  var f=notes[Math.floor(Math.random()*notes.length)];
+  var o=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();
+  o.type='triangle';o.frequency.value=f;
+  fl.type='lowpass';fl.frequency.value=1400;
+  var t=ctx.currentTime;
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(0.5,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.001,t+2.8);
+  o.connect(fl);fl.connect(g);g.connect(master);
+  o.start(t);o.stop(t+3);
+  timer=setTimeout(pluck,1800+Math.random()*2600);
+}
+function startNoise(){
+  var len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0),last=0;
+  for(var i=0;i<len;i++){var w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=last*3.2;}
+  var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+  var fl=ctx.createBiquadFilter();fl.type='lowpass';fl.frequency.value=420;
+  var g=ctx.createGain();g.gain.value=0.05;
+  src.connect(fl);fl.connect(g);g.connect(master);src.start();
+}
+var userStopped=false,starting=false;
+function startMusic(){
+  if(playing||starting||userStopped)return;
+  starting=true;
+  if(!ctx){
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    master=ctx.createGain();master.gain.value=0.16;master.connect(ctx.destination);
+    startNoise();
+  }
+  var done=function(){
+    starting=false;
+    if(ctx.state==='running'&&!userStopped&&!playing){
+      playing=true;pluck();
+      btn.textContent='⏸ Pause ambience';btn.setAttribute('aria-pressed','true');
+    }
+  };
+  var pr=ctx.resume();
+  if(pr&&pr.then){pr.then(done).catch(function(){starting=false;});}else{done();}
+}
+function stopMusic(){
+  userStopped=true;playing=false;clearTimeout(timer);
+  if(ctx)ctx.suspend();
+  btn.textContent='🎵 Tea house ambience';btn.setAttribute('aria-pressed','false');
+}
+btn.addEventListener('click',function(e){
+  e.stopPropagation();
+  if(playing){stopMusic();}else{userStopped=false;startMusic();}
+});
+document.addEventListener('pointerdown',function(){if(!playing&&!userStopped)startMusic();});
+document.addEventListener('keydown',function(){if(!playing&&!userStopped)startMusic();});
+startMusic();
+})();
+</script></body></html>
