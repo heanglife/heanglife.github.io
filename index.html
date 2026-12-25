@@ -28,7 +28,7 @@ footer{text-align:center;color:#8a8172;padding:30px 20px 90px}</style></head><bo
 <a class="wa-float" href="https://wa.me/8613159036161" target="_blank">💬 WhatsApp 客服</a>
 <button class="music-btn" id="musicBtn" type="button">🎵 茶馆背景音</button>
 <script>
-const P=[{"icon": "🫖", "name": "羊脂玉白瓷茶壶", "price": 88, "desc": "釉面温润，胎质细腻。", "long": "羊脂玉白瓷茶壶，器型、出水、握感都讲实拍。海外包邮含税价 US$34.9。"}, {"icon": "🍵", "name": "宜兴原矿朱泥汉瓦紫砂壶", "price": 128.8, "desc": "原矿朱泥，汉瓦器型。", "long": "宜兴原矿朱泥汉瓦紫砂壶，不吹大师，靠出水断水实拍。海外包邮含税价 US$49.9。"}, {"icon": "🏯", "name": "德化白瓷万里长城主人杯", "price": 88.8, "desc": "贴花非手绘，带礼盒，孤品。", "long": "德化白瓷万里长城山水贴花主人杯，带礼盒，一物一拍。"}];let cart=JSON.parse(localStorage.getItem('cart-zh-CN')||'{}');
+const P=[{"icon": "🫖", "name": "羊脂玉白瓷茶壶", "price": 88, "desc": "釉面温润，胎质细腻。", "long": "羊脂玉白瓷茶壶，器型、出水、握感都讲实拍。海外包邮含税价 US$34.9。"}, {"icon": "🍵", "name": "宜兴原矿朱泥汉瓦紫砂壶", "price": 128.8, "desc": "原矿朱泥，汉瓦器型。", "long": "宜兴原矿朱泥汉瓦紫砂壶，不吹大师，靠出水断水实拍。海外包邮含税价 US$49.9。"}];let cart=JSON.parse(localStorage.getItem('cart-zh-CN')||'{}');
 const L={"cur": "¥", "dec": 1, "detail": "查看详情", "add": "加入购物车", "close": "关闭", "empty": "购物车是空的", "total": "合计", "checkout": "WhatsApp 下单", "continue": "继续逛", "hello": "你好，我想下单："};
 function money(n){return L.cur+n.toFixed(L.dec)}
 function render(){document.getElementById('grid').innerHTML=P.map((p,i)=>`<article class="prod"><div class="pic">${p.icon}</div><div class="body"><h2>${p.name}</h2><div class="price">${money(p.price)}</div><p class="muted">${p.desc}</p><div class="row"><button class="detail" onclick="detail(${i})">${L.detail}</button><button class="add" onclick="add(${i})">${L.add}</button></div></div></article>`).join('');count()}
