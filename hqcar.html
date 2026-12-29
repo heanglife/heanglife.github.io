@@ -195,4 +195,13 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
  document.addEventListener('pointerdown',first);document.addEventListener('touchstart',first);document.addEventListener('keydown',first);
 })();
 </script>
+<script>
+(function(){var U='https://hongqi-hicar-logs.pages.dev/api/visit';
+function send(e){try{var b=JSON.stringify({event:e,page:location.pathname,ref:document.referrer});
+if(navigator.sendBeacon)navigator.sendBeacon(U,new Blob([b],{type:'application/json'}));
+else fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true});}catch(_){}}
+send('pageview');
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="pan.quark.cn"]');if(a)send('download');},true);
+})();
+</script>
 </body></html>
